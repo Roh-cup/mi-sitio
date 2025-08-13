@@ -1,0 +1,534 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario de Química - Primer Trimestre</title>
+    <style>
+        /* Estilos para la sección de datos del alumno */
+        .student-info {
+            background-color: rgba(255, 230, 242, 0.85);
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(199, 21, 133, 0.2);
+            border-left: 4px solid #db7093;
+            backdrop-filter: blur(2px);
+        }
+        .student-info label {
+            display: block;
+            margin-bottom: 8px;
+            color: #c71585;
+            font-weight: bold;
+        }
+        .student-info input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #db7093;
+            border-radius: 4px;
+            box-sizing: border-box;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(255, 240, 245, 0.7);
+            background-image: url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-blend-mode: multiply;
+        }
+        h1 {
+            color: #c71585;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            border-bottom: 3px solid #db7093;
+        }
+        .question {
+            background-color: rgba(255, 235, 243, 0.9);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(199, 21, 133, 0.15);
+            border-left: 4px solid #db7093;
+            backdrop-filter: blur(1px);
+        }
+        .options {
+            margin-left: 20px;
+        }
+        .option {
+            margin-bottom: 8px;
+            padding: 8px;
+            transition: all 0.3s;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 4px;
+        }
+        .option:hover {
+            background-color: #ffd6e7;
+            transform: translateX(5px);
+        }
+        input[type="radio"] {
+            accent-color: #db7093;
+            transform: scale(1.1);
+            margin-right: 8px;
+        }
+        button {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 25px;
+            background-color: #db7093;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(199, 21, 133, 0.3);
+        }
+        button:hover {
+            background-color: #c71585;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(199, 21, 133, 0.4);
+        }
+        .results {
+            display: none;
+            background-color: rgba(255, 235, 243, 0.95);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 30px;
+            box-shadow: 0 4px 8px rgba(199, 21, 133, 0.2);
+            border-top: 3px solid #db7093;
+        }
+        .correct {
+            color: #228b22;
+            background-color: rgba(240, 255, 240, 0.9);
+            padding: 8px;
+            border-radius: 4px;
+            margin: 8px 0;
+            border-left: 3px solid #228b22;
+        }
+        .incorrect {
+            color: #b22222;
+            background-color: rgba(255, 240, 245, 0.9);
+            padding: 8px;
+            border-radius: 4px;
+            margin: 8px 0;
+            border-left: 3px solid #b22222;
+        }
+        .score {
+            font-size: 26px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #c71585;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        strong {
+            color: #c71585;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cuestionario de Química - Primer Trimestre</h1>
+    
+    <div class="student-info">
+        <label for="studentName">Nombre del alumno:</label>
+        <input type="text" id="studentName" placeholder="Ingresa tu nombre completo">
+        
+        <label for="studentGrade">Grado:</label>
+        <input type="text" id="studentGrade" placeholder="Ejemplo: 3ro de secundaria">
+        
+        <label for="studentGroup">Grupo:</label>
+        <input type="text" id="studentGroup" placeholder="Ejemplo: Grupo A">
+    </div>
+    
+    <form id="quizForm">
+        <div class="question">
+            <p><strong>1. ¿Cuál de los siguientes es un ejemplo de fenómeno físico?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q1" value="a"> a) Combustión de papel</div>
+                <div class="option"><input type="radio" name="q1" value="b"> b) Fermentación del jugo</div>
+                <div class="option"><input type="radio" name="q1" value="c"> c) Evaporación del agua</div>
+                <div class="option"><input type="radio" name="q1" value="d"> d) Oxidación del hierro</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>2. ¿Qué caracteriza a un fenómeno químico?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q2" value="a"> a) No cambia la estructura interna de las sustancias</div>
+                <div class="option"><input type="radio" name="q2" value="b"> b) Se modifica la estructura interna de las sustancias</div>
+                <div class="option"><input type="radio" name="q2" value="c"> c) Las sustancias mantienen sus propiedades originales</div>
+                <div class="option"><input type="radio" name="q2" value="d"> d) Son reversibles fácilmente</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>3. ¿Qué es un elemento químico?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q3" value="a"> a) La unión de átomos de diferentes tipos</div>
+                <div class="option"><input type="radio" name="q3" value="b"> b) La unión de átomos del mismo tipo</div>
+                <div class="option"><input type="radio" name="q3" value="c"> c) Una mezcla de sustancias puras</div>
+                <div class="option"><input type="radio" name="q3" value="d"> d) Una solución homogénea</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>4. ¿Cómo se pueden separar los elementos de un compuesto?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q4" value="a"> a) Métodos físicos</div>
+                <div class="option"><input type="radio" name="q4" value="b"> b) Métodos químicos</div>
+                <div class="option"><input type="radio" name="q4" value="c"> c) Filtración</div>
+                <div class="option"><input type="radio" name="q4" value="d"> d) Decantación</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>5. ¿Qué es una molécula?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q5" value="a"> a) La partícula más pequeña que conserva las propiedades de un compuesto</div>
+                <div class="option"><input type="radio" name="q5" value="b"> b) Un tipo de mezcla heterogénea</div>
+                <div class="option"><input type="radio" name="q5" value="c"> c) Una solución saturada</div>
+                <div class="option"><input type="radio" name="q5" value="d"> d) Un fenómeno físico</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>6. ¿Qué caracteriza a una mezcla homogénea?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q6" value="a"> a) Se observan claramente sus componentes</div>
+                <div class="option"><input type="radio" name="q6" value="b"> b) También se llaman suspensiones</div>
+                <div class="option"><input type="radio" name="q6" value="c"> c) No se observan sus componentes o fases</div>
+                <div class="option"><input type="radio" name="q6" value="d"> d) Se separan por métodos químicos</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>7. ¿Cuál de los siguientes es un ejemplo de solución líquida?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q7" value="a"> a) Aleación</div>
+                <div class="option"><input type="radio" name="q7" value="b"> b) Acero</div>
+                <div class="option"><input type="radio" name="q7" value="c"> c) Agua de mar</div>
+                <div class="option"><input type="radio" name="q7" value="d"> d) Pintura</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>8. ¿Qué tipo de solución contiene la máxima cantidad de soluto que puede disolverse a una temperatura dada?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q8" value="a"> a) No saturada</div>
+                <div class="option"><input type="radio" name="q8" value="b"> b) Saturada</div>
+                <div class="option"><input type="radio" name="q8" value="c"> c) Sobresaturada</div>
+                <div class="option"><input type="radio" name="q8" value="d"> d) Diluida</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>9. ¿Qué tipo de mezcla es la leche?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q9" value="a"> a) Solución</div>
+                <div class="option"><input type="radio" name="q9" value="b"> b) Suspensión</div>
+                <div class="option"><input type="radio" name="q9" value="c"> c) Coloide</div>
+                <div class="option"><input type="radio" name="q9" value="d"> d) Compuesto</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>10. ¿Qué método de separación se utiliza para mezclas de sólidos y líquidos usando un medio poroso?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q10" value="a"> a) Decantación</div>
+                <div class="option"><input type="radio" name="q10" value="b"> b) Sublimación</div>
+                <div class="option"><input type="radio" name="q10" value="c"> c) Filtración</div>
+                <div class="option"><input type="radio" name="q10" value="d"> d) Destilación</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>11. ¿Qué método de separación se basa en la diferencia de densidad entre los componentes?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q11" value="a"> a) Filtración</div>
+                <div class="option"><input type="radio" name="q11" value="b"> b) Decantación</div>
+                <div class="option"><input type="radio" name="q11" value="c"> c) Cristalización</div>
+                <div class="option"><input type="radio" name="q11" value="d"> d) Cromatografía</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>12. ¿Cuál es la unidad de medida de la energía?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q12" value="a"> a) Newton</div>
+                <div class="option"><input type="radio" name="q12" value="b"> b) Pascal</div>
+                <div class="option"><input type="radio" name="q12" value="c"> c) Joule</div>
+                <div class="option"><input type="radio" name="q12" value="d"> d) Watt</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>13. ¿Qué tipo de energía tiene un cuerpo en virtud de su posición?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q13" value="a"> a) Cinética</div>
+                <div class="option"><input type="radio" name="q13" value="b"> b) Potencial</div>
+                <div class="option"><input type="radio" name="q13" value="c"> c) Térmica</div>
+                <div class="option"><input type="radio" name="q13" value="d"> d) Química</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>14. Según Dalton, ¿cómo era el átomo?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q14" value="a"> a) Divisible en partículas más pequeñas</div>
+                <div class="option"><input type="radio" name="q14" value="b"> b) Una esfera indivisible</div>
+                <div class="option"><input type="radio" name="q14" value="c"> c) Con un núcleo central</div>
+                <div class="option"><input type="radio" name="q14" value="d"> d) Con electrones en órbitas elípticas</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>15. ¿Cómo se conoce el modelo atómico de Thomson?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q15" value="a"> a) Modelo planetario</div>
+                <div class="option"><input type="radio" name="q15" value="b"> b) Modelo del pudín con pasas</div>
+                <div class="option"><input type="radio" name="q15" value="c"> c) Modelo cuántico</div>
+                <div class="option"><input type="radio" name="q15" value="d"> d) Modelo nuclear</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>16. Según Rutherford, ¿dónde se concentraba la carga positiva del átomo?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q16" value="a"> a) En los electrones</div>
+                <div class="option"><input type="radio" name="q16" value="b"> b) En el núcleo</div>
+                <div class="option"><input type="radio" name="q16" value="c"> c) Uniformemente distribuida</div>
+                <div class="option"><input type="radio" name="q16" value="d"> d) En las órbitas externas</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>17. ¿Qué aportó el modelo atómico de Bohr?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q17" value="a"> a) Que los electrones tienen órbitas estables</div>
+                <div class="option"><input type="radio" name="q17" value="b"> b) Que el átomo es indivisible</div>
+                <div class="option"><input type="radio" name="q17" value="c"> c) Que los electrones están en una nube de carga positiva</div>
+                <div class="option"><input type="radio" name="q17" value="d"> d) Que no hay partículas subatómicas</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>18. ¿Qué modificó Sommerfeld al modelo de Bohr?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q18" value="a"> a) Que los electrones se mueven en órbitas circulares o elípticas</div>
+                <div class="option"><input type="radio" name="q18" value="b"> b) Que el átomo es una esfera maciza</div>
+                <div class="option"><input type="radio" name="q18" value="c"> c) Que no existe el núcleo atómico</div>
+                <div class="option"><input type="radio" name="q18" value="d"> d) Que los electrones no tienen carga</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>19. ¿Qué partícula subatómica tiene carga positiva?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q19" value="a"> a) Electrón</div>
+                <div class="option"><input type="radio" name="q19" value="b"> b) Neutrón</div>
+                <div class="option"><input type="radio" name="q19" value="c"> c) Protón</div>
+                <div class="option"><input type="radio" name="q19" value="d"> d) Positrón</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>20. ¿Qué es el número atómico (Z)?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q20" value="a"> a) Número de protones más neutrones</div>
+                <div class="option"><input type="radio" name="q20" value="b"> b) Número de protones en un átomo</div>
+                <div class="option"><input type="radio" name="q20" value="c"> c) Número de electrones en un ión</div>
+                <div class="option"><input type="radio" name="q20" value="d"> d) Número de neutrones en el núcleo</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>21. ¿Qué es un ión negativo (anión)?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q21" value="a"> a) Átomo que ha perdido electrones</div>
+                <div class="option"><input type="radio" name="q21" value="b"> b) Átomo que ha ganado electrones</div>
+                <div class="option"><input type="radio" name="q21" value="c"> c) Átomo con igual número de protones y electrones</div>
+                <div class="option"><input type="radio" name="q21" value="d"> d) Átomo sin carga eléctrica</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>22. ¿Qué son los isótopos?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q22" value="a"> a) Átomos con diferente número atómico</div>
+                <div class="option"><input type="radio" name="q22" value="b"> b) Átomos con el mismo número atómico pero diferente masa atómica</div>
+                <div class="option"><input type="radio" name="q22" value="c"> c) Átomos con la misma masa pero diferente carga</div>
+                <div class="option"><input type="radio" name="q22" value="d"> d) Átomos que han perdido electrones</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>23. ¿Qué indica el número cuántico principal (n)?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q23" value="a"> a) La forma del orbital</div>
+                <div class="option"><input type="radio" name="q23" value="b"> b) El nivel de energía del electrón</div>
+                <div class="option"><input type="radio" name="q23" value="c"> c) La orientación espacial del orbital</div>
+                <div class="option"><input type="radio" name="q23" value="d"> d) El giro del electrón</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>24. ¿Cuántos electrones caben en el subnivel "p"?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q24" value="a"> a) 2</div>
+                <div class="option"><input type="radio" name="q24" value="b"> b) 6</div>
+                <div class="option"><input type="radio" name="q24" value="c"> c) 10</div>
+                <div class="option"><input type="radio" name="q24" value="d"> d) 14</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <p><strong>25. ¿Cuántos orbitales hay en el subnivel "d"?</strong></p>
+            <div class="options">
+                <div class="option"><input type="radio" name="q25" value="a"> a) 1</div>
+                <div class="option"><input type="radio" name="q25" value="b"> b) 3</div>
+                <div class="option"><input type="radio" name="q25" value="c"> c) 5</div>
+                <div class="option"><input type="radio" name="q25" value="d"> d) 7</div>
+            </div>
+        </div>
+
+        <button type="button" onclick="checkAnswers()">Verificar respuestas</button>
+    </form>
+
+    <div id="results" class="results">
+        <div class="score">Tu puntuación: <span id="score">0</span>/25</div>
+        <div id="answers"></div>
+    </div>
+
+    <script>
+        function checkAnswers() {
+            // Obtener datos del alumno
+            const studentName = document.getElementById("studentName").value || "No proporcionado";
+            const studentGrade = document.getElementById("studentGrade").value || "No proporcionado";
+            const studentGroup = document.getElementById("studentGroup").value || "No proporcionado";
+            
+            // Mostrar datos del alumno en los resultados
+            const studentInfoHtml = `
+                <p><strong>Alumno:</strong> ${studentName}</p>
+                <p><strong>Grado:</strong> ${studentGrade}</p>
+                <p><strong>Grupo:</strong> ${studentGroup}</p>
+                <hr>
+            `;
+            
+            const correctAnswers = {
+                q1: "c", q2: "b", q3: "b", q4: "b", q5: "a",
+                q6: "c", q7: "c", q8: "b", q9: "c", q10: "c",
+                q11: "b", q12: "c", q13: "b", q14: "b", q15: "b",
+                q16: "b", q17: "a", q18: "a", q19: "c", q20: "b",
+                q21: "b", q22: "b", q23: "b", q24: "b", q25: "c"
+            };
+
+            let score = 0;
+            let answersHtml = "";
+
+            for (let i = 1; i <= 25; i++) {
+                const questionName = "q" + i;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[questionName]) {
+                        score++;
+                        answersHtml += `<p class="correct">Pregunta ${i}: Correcta (${selectedOption.value})</p>`;
+                    } else {
+                        answersHtml += `<p class="incorrect">Pregunta ${i}: Incorrecta. Tu respuesta: ${selectedOption.value}. Correcta: ${correctAnswers[questionName]}</p>`;
+                    }
+                } else {
+                    answersHtml += `<p class="incorrect">Pregunta ${i}: No respondida. Correcta: ${correctAnswers[questionName]}</p>`;
+                }
+            }
+
+            document.getElementById("score").textContent = score;
+            document.getElementById("answers").innerHTML = studentInfoHtml + answersHtml;
+            document.getElementById("results").style.display = "block";
+            
+            // Desplazarse suavemente a los resultados
+            document.getElementById("results").scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+<script>
+    function checkAnswers() {
+        // Obtener datos del alumno
+        const studentName = document.getElementById("studentName").value || "No proporcionado";
+        const studentGrade = document.getElementById("studentGrade").value || "No proporcionado";
+        const studentGroup = document.getElementById("studentGroup").value || "No proporcionado";
+        
+        const correctAnswers = {
+            q1: "c", q2: "b", q3: "b", q4: "b", q5: "a",
+            q6: "c", q7: "c", q8: "b", q9: "c", q10: "c",
+            q11: "b", q12: "c", q13: "b", q14: "b", q15: "b",
+            q16: "b", q17: "a", q18: "a", q19: "c", q20: "b",
+            q21: "b", q22: "b", q23: "b", q24: "b", q25: "c"
+        };
+
+        let score = 0;
+        let answersHtml = "";
+        let unansweredQuestions = [];
+
+        // Verificar preguntas sin responder
+        for (let i = 1; i <= 25; i++) {
+            const questionName = "q" + i;
+            if (!document.querySelector(`input[name="${questionName}"]:checked`)) {
+                unansweredQuestions.push(i);
+            }
+        }
+
+        // Si hay preguntas sin responder, mostrarlas y no calcular resultados
+        if (unansweredQuestions.length > 0) {
+            answersHtml = `
+                <div class="incorrect" style="text-align: center; padding: 15px;">
+                    <strong>¡Faltan preguntas por responder!</strong>
+                    <p>Por favor contesta las siguientes preguntas: ${unansweredQuestions.join(', ')}</p>
+                </div>
+            `;
+            document.getElementById("answers").innerHTML = answersHtml;
+            document.getElementById("results").style.display = "block";
+            document.getElementById("score").textContent = "0";
+            document.getElementById("results").scrollIntoView({ behavior: 'smooth' });
+            return; // Detener la función aquí
+        }
+
+        // Si todas están respondidas, calcular resultados
+        for (let i = 1; i <= 25; i++) {
+            const questionName = "q" + i;
+            const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+            
+            if (selectedOption.value === correctAnswers[questionName]) {
+                score++;
+                answersHtml += `<p class="correct">Pregunta ${i}: Correcta (${selectedOption.value})</p>`;
+            } else {
+                answersHtml += `<p class="incorrect">Pregunta ${i}: Incorrecta. Tu respuesta: ${selectedOption.value}. Correcta: ${correctAnswers[questionName]}</p>`;
+            }
+        }
+
+        // Mostrar datos del alumno en los resultados
+        const studentInfoHtml = `
+            <p><strong>Alumno:</strong> ${studentName}</p>
+            <p><strong>Grado:</strong> ${studentGrade}</p>
+            <p><strong>Grupo:</strong> ${studentGroup}</p>
+            <hr>
+        `;
+
+        document.getElementById("score").textContent = score;
+        document.getElementById("answers").innerHTML = studentInfoHtml + answersHtml;
+        document.getElementById("results").style.display = "block";
+        document.getElementById("results").scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
